@@ -1,7 +1,6 @@
 package com.dimas.arusku;
 
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -89,23 +88,14 @@ public class MainActivity extends ComponentActivity {
 
     public class NativeBridge {
         @JavascriptInterface
-        public void scanReceipt() {
-            runOnUiThread(() -> showScanSourceDialog());
+        public void scanReceiptCamera() {
+            runOnUiThread(() -> launchCamera());
         }
-    }
 
-    private void showScanSourceDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle("Scan Struk")
-                .setItems(new CharSequence[]{"Kamera", "Galeri"}, (dialog, which) -> {
-                    if (which == 0) {
-                        launchCamera();
-                    } else {
-                        galleryLauncher.launch("image/*");
-                    }
-                })
-                .setNegativeButton("Batal", (dialog, which) -> sendScanError("Pemindaian dibatalkan."))
-                .show();
+        @JavascriptInterface
+        public void scanReceiptGallery() {
+            runOnUiThread(() -> galleryLauncher.launch("image/*"));
+        }
     }
 
     private void launchCamera() {

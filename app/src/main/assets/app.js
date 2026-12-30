@@ -251,11 +251,36 @@ function setTxType(type) {
 }
 
 function startReceiptScan() {
-  if (window.ArusKuNative && window.ArusKuNative.scanReceipt) {
-    showToast("Pilih kamera atau galeri");
-    window.ArusKuNative.scanReceipt();
+  if (window.ArusKuNative && window.ArusKuNative.scanReceiptCamera && window.ArusKuNative.scanReceiptGallery) {
+    openScanSheet();
   } else {
     showToast("Scan struk tersedia di aplikasi Android");
+  }
+}
+
+function openScanSheet() {
+  var sheet = el("scanSheet");
+  sheet.hidden = false;
+  // Paksa reflow agar transisi masuk berjalan.
+  void sheet.offsetWidth;
+  sheet.classList.add("open");
+}
+
+function closeScanSheet() {
+  var sheet = el("scanSheet");
+  sheet.classList.remove("open");
+  setTimeout(function () {
+    if (!sheet.classList.contains("open")) sheet.hidden = true;
+  }, 220);
+}
+
+function chooseScanSource(source) {
+  closeScanSheet();
+  if (!window.ArusKuNative) return;
+  if (source === "camera" && window.ArusKuNative.scanReceiptCamera) {
+    window.ArusKuNative.scanReceiptCamera();
+  } else if (source === "gallery" && window.ArusKuNative.scanReceiptGallery) {
+    window.ArusKuNative.scanReceiptGallery();
   }
 }
 
@@ -418,6 +443,15 @@ function init() {
   });
   document.querySelectorAll("[data-scan-receipt]").forEach(function (btn) {
     btn.addEventListener("click", startReceiptScan);
+  });
+  el("btnScanCamera").addEventListener("click", function () { chooseScanSource("camera"); });
+  el("btnScanGallery").addEventListener("click", function () { chooseScanSource("gallery"); });
+  el("btnScanCancel").addEventListener("click", closeScanSheet);
+  el("scanSheet").addEventListener("click", function (event) {
+    if (event.target === el("scanSheet")) closeScanSheet();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !el("scanSheet").hidden) closeScanSheet();
   });
   el("btnSettingsTop").addEventListener("click", function () { gotoView("settings"); });
   el("btnCloseTx").addEventListener("click", function () { el("txModal").hidden = true; });

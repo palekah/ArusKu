@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ArusKu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <div class="brand">ArusKu</div>
+      <div class="brand-sub">Pengelolaan keuangan pribadi</div>
+    </div>
+    <button class="btn ghost" id="btnSettingsTop">Pengaturan</button>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <h1>Ringkasan Keuangan</h1>
+      <p class="muted">Pantau saldo dan arus uang Anda hari ini.</p>
+
+      <div class="balance-card">
+        <div class="label">Total Saldo</div>
+        <div class="balance" id="totalBalance">Rp0</div>
+        <div class="balance-row">
+          <div>
+            <div class="label small">Pemasukan Bulan Ini</div>
+            <div class="amount income" id="monthIncome">+Rp0</div>
+          </div>
+          <div>
+            <div class="label small">Pengeluaran Bulan Ini</div>
+            <div class="amount expense" id="monthExpense">-Rp0</div>
+          </div>
+          <div>
+            <div class="label small">Selisih</div>
+            <div class="amount" id="monthDiff">Rp0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="starterCard">
+        <div class="card-head">
+          <h2>Mulai dalam 3 langkah</h2>
+          <span class="badge" id="starterProgress">0/3</span>
+        </div>
+        <ol class="steps">
+          <li id="stepWallet"><span class="step-dot"></span>Buat dompet pertama</li>
+          <li id="stepTx"><span class="step-dot"></span>Catat transaksi pertama</li>
+          <li id="stepBudget"><span class="step-dot"></span>Buat anggaran</li>
+        </ol>
+        <div class="btn-row">
+          <button class="btn primary" data-open-tx>+ Tambah Transaksi</button>
+          <button class="btn ghost" id="btnNewWallet">Buat Dompet</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Anggaran Bulan Ini</h2>
+          <button class="link-btn" data-goto="budget">Lihat</button>
+        </div>
+        <div id="dashboardBudget"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Transaksi Terakhir</h2>
+          <button class="link-btn" data-goto="transactions">Lihat Semua</button>
+        </div>
+        <div id="recentTx"></div>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="view" id="view-transactions">
+      <h1>Transaksi</h1>
+      <p class="muted" id="txCount">0 transaksi</p>
+      <button class="btn primary full" data-open-tx>+ Tambah Transaksi</button>
+      <div class="card">
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <!-- Budget -->
+    <section class="view" id="view-budget">
+      <h1>Anggaran</h1>
+      <p class="muted">Atur batas pengeluaran per kategori setiap bulan.</p>
+      <div class="card">
+        <h2>Buat Anggaran</h2>
+        <label>Kategori
+          <select id="budgetCategory"></select>
+        </label>
+        <label>Batas per bulan (Rp)
+          <input id="budgetLimit" type="number" min="1" inputmode="numeric" placeholder="500000">
+        </label>
+        <button class="btn primary full" id="btnSaveBudget">Simpan Anggaran</button>
+      </div>
+      <div class="card">
+        <h2>Anggaran Saya</h2>
+        <div id="budgetList"></div>
+      </div>
+    </section>
+
+    <!-- Report -->
+    <section class="view" id="view-report">
+      <h1>Laporan</h1>
+      <p class="muted">Rekap pemasukan dan pengeluaran bulan ini.</p>
+      <div class="card">
+        <div class="report-grid">
+          <div><div class="label small">Pemasukan</div><div class="amount income" id="reportIncome">+Rp0</div></div>
+          <div><div class="label small">Pengeluaran</div><div class="amount expense" id="reportExpense">-Rp0</div></div>
+          <div><div class="label small">Selisih</div><div class="amount" id="reportDiff">Rp0</div></div>
+          <div><div class="label small">Jumlah Transaksi</div><div class="amount" id="reportCount">0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pengeluaran per Kategori</h2>
+        <div id="reportCategories"></div>
+      </div>
+      <div class="card">
+        <h2>Saldo per Dompet</h2>
+        <div id="reportWallets"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings">
+      <h1>Pengaturan</h1>
+      <div class="card">
+        <h2>Dompet</h2>
+        <div id="walletList"></div>
+        <button class="btn ghost full" id="btnNewWallet2">+ Buat Dompet</button>
+      </div>
+      <div class="card">
+        <h2>Data</h2>
+        <p class="muted">Data tersimpan lokal di perangkat ini.</p>
+        <button class="btn danger-ghost full" id="btnReset">Hapus Semua Data</button>
+      </div>
+      <div class="card info-card">
+        <h2>Info</h2>
+        <div class="info-name">ArusKu</div>
+        <div class="muted">Versi 1.0.0</div>
+        <p>Aplikasi pengelolaan keuangan pribadi untuk mencatat transaksi, mengatur anggaran, dan memantau tujuan tabungan.</p>
+        <p>Generated by Dimas</p>
+        <p class="muted">&copy; Dimas. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-goto="dashboard" class="active">Beranda</button>
+    <button data-goto="transactions">Transaksi</button>
+    <button class="nav-add" data-open-tx aria-label="Tambah transaksi">+</button>
+    <button data-goto="budget">Anggaran</button>
+    <button data-goto="report">Laporan</button>
+  </nav>
+
+  <!-- Add transaction modal -->
+  <div class="modal-backdrop" id="txModal" hidden>
+    <div class="modal">
+      <div class="card-head">
+        <h2>Tambah Transaksi</h2>
+        <button class="icon-btn" id="btnCloseTx" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="segmented">
+        <button type="button" id="typeExpense" class="active">Pengeluaran</button>
+        <button type="button" id="typeIncome">Pemasukan</button>
+      </div>
+      <label>Jumlah (Rp)
+        <input id="txAmount" type="number" min="1" inputmode="numeric" placeholder="50000">
+      </label>
+      <label>Kategori
+        <select id="txCategory"></select>
+      </label>
+      <label>Dompet
+        <select id="txWallet"></select>
+      </label>
+      <div id="inlineWallet" hidden>
+        <label>Nama dompet baru
+          <input id="inlineWalletName" type="text" placeholder="Tunai">
+        </label>
+        <label>Saldo awal (Rp)
+          <input id="inlineWalletBalance" type="number" min="0" inputmode="numeric" placeholder="0">
+        </label>
+      </div>
+      <label>Tanggal
+        <input id="txDate" type="date">
+      </label>
+      <label>Catatan (opsional)
+        <input id="txNote" type="text" placeholder="Catatan">
+      </label>
+      <p class="error" id="txError" hidden></p>
+      <button class="btn primary full" id="btnSaveTx">Simpan Transaksi</button>
+    </div>
+  </div>
+
+  <!-- Wallet modal -->
+  <div class="modal-backdrop" id="walletModal" hidden>
+    <div class="modal">
+      <div class="card-head">
+        <h2>Buat Dompet</h2>
+        <button class="icon-btn" id="btnCloseWallet" aria-label="Tutup">&times;</button>
+      </div>
+      <label>Nama dompet
+        <input id="walletName" type="text" placeholder="Tunai">
+      </label>
+      <label>Saldo awal (Rp)
+        <input id="walletBalance" type="number" min="0" inputmode="numeric" placeholder="0">
+      </label>
+      <p class="error" id="walletError" hidden></p>
+      <button class="btn primary full" id="btnSaveWallet">Simpan Dompet</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

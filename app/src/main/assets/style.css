@@ -16,7 +16,7 @@ body {
   background: var(--bg);
   color: var(--white);
   font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-bottom: 92px;
+  padding-bottom: 108px;
 }
 
 .app-header {
@@ -146,10 +146,14 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 }
 .bottom-nav button {
   background: none; border: none; color: var(--muted);
-  font-size: 12px; font-weight: 700; cursor: pointer; padding: 8px 6px;
+  font-size: 12px; font-weight: 700; cursor: pointer; padding: 6px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  flex: 1 1 0; min-width: 0;
 }
+.bottom-nav .nav-icon { width: 22px; height: 22px; flex: 0 0 auto; display: block; }
 .bottom-nav button.active { color: var(--blue-light); }
 .bottom-nav .nav-add {
+  flex: 0 0 52px;
   background: var(--blue); color: var(--white);
   width: 52px; height: 52px; border-radius: 50%;
   font-size: 26px; line-height: 1;
@@ -194,7 +198,7 @@ input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--
 .info-card p { line-height: 1.6; font-size: 14px; }
 
 .toast {
-  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%);
   background: var(--blue); color: var(--white);
   padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
   z-index: 30; box-shadow: 0 8px 24px rgba(0,0,0,0.5);

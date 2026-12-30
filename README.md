@@ -7,7 +7,7 @@ Aplikasi Android pengelolaan keuangan pribadi. Berjalan offline, data tersimpan 
 - Dashboard Ringkasan Keuangan (saldo, pemasukan, pengeluaran, selisih bulan ini)
 - Kartu "Mulai dalam 3 langkah"
 - Tambah transaksi pemasukan/pengeluaran (jumlah, kategori, dompet, tanggal, catatan)
-- Scan struk dari kamera atau galeri dengan OCR offline (ML Kit): nominal total, tanggal, dan nama toko terisi otomatis ke form pengeluaran untuk diperiksa sebelum disimpan
+- Scan struk dari kamera atau galeri lewat bottom sheet pilihan sumber, dengan OCR offline (ML Kit): nominal total, tanggal, dan nama toko terisi otomatis ke form pengeluaran untuk diperiksa sebelum disimpan
 - Buat dompet langsung di dalam form transaksi bila belum ada dompet
 - Daftar transaksi dan hapus transaksi
 - Anggaran sederhana per kategori
@@ -33,6 +33,6 @@ APK debug hasil build ada di `app/build/outputs/apk/debug/app-debug.apk`.
 ## Catatan
 
 - Package name: `com.dimas.arusku`
-- Versi: 1.1.0
+- Versi: 1.1.1
 - UI berupa aset HTML/CSS/JS mandiri di `app/src/main/assets`, ditampilkan lewat WebView.
 - Data pengguna disimpan di `localStorage` WebView pada perangkat.

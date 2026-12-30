@@ -250,8 +250,52 @@ function setTxType(type) {
   fillCategoryOptions();
 }
 
+function startReceiptScan() {
+  if (window.ArusKuNative && window.ArusKuNative.scanReceipt) {
+    showToast("Pilih kamera atau galeri");
+    window.ArusKuNative.scanReceipt();
+  } else {
+    showToast("Scan struk tersedia di aplikasi Android");
+  }
+}
+
+window.onReceiptScanStatus = function (message) {
+  showToast(message);
+};
+
+window.onReceiptScanError = function (message) {
+  showToast(message || "Pemindaian dibatalkan.");
+};
+
+window.onReceiptScanResult = function (payloadJson) {
+  var data;
+  try { data = JSON.parse(payloadJson); } catch (e) { data = {}; }
+  openTxModal();
+  setTxType("expense");
+  var filled = [];
+  if (data.amount && Number(data.amount) > 0) {
+    el("txAmount").value = Number(data.amount);
+    filled.push("nominal " + formatRp(Number(data.amount)));
+  }
+  if (data.date) {
+    el("txDate").value = data.date;
+    filled.push("tanggal");
+  }
+  if (data.store) {
+    el("txNote").value = data.store;
+    filled.push("nama toko");
+  }
+  var hint = el("scanHint");
+  hint.hidden = false;
+  hint.textContent = filled.length
+    ? "Hasil scan: " + filled.join(", ") + " terisi otomatis. Periksa dan koreksi bila perlu sebelum menyimpan."
+    : "Struk terbaca, tetapi nominal tidak ditemukan. Isi jumlah secara manual, lalu simpan.";
+  showToast("Struk terbaca, periksa sebelum menyimpan");
+};
+
 function openTxModal() {
   el("txError").hidden = true;
+  el("scanHint").hidden = true;
   el("txAmount").value = "";
   el("txNote").value = "";
   el("inlineWalletName").value = "";
@@ -371,6 +415,9 @@ function init() {
   });
   document.querySelectorAll("[data-open-tx]").forEach(function (btn) {
     btn.addEventListener("click", openTxModal);
+  });
+  document.querySelectorAll("[data-scan-receipt]").forEach(function (btn) {
+    btn.addEventListener("click", startReceiptScan);
   });
   el("btnSettingsTop").addEventListener("click", function () { gotoView("settings"); });
   el("btnCloseTx").addEventListener("click", function () { el("txModal").hidden = true; });
